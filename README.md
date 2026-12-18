@@ -1,4 +1,4 @@
-# demo-models
+# pbrt-ui-demo-models
 
 Original models made for [pbrt-ui](https://github.com/ototoi/pbrt-ui) demos and videos. Each work has its own folder, README and license.
 
