@@ -4,7 +4,7 @@
 
 Sainte-Aurélie is a fictional Gothic cathedral inspired by the twin spires of Cologne Cathedral. OpenAI Codex assisted with design, programming, modeling and lighting. Sculta generated the rose-window tracery, clustered shafts, capitals, crockets and lamps. The architecture, cloisters, terrain and water features were assembled in Blender. The wyvern was modeled procedurally. Cycles rendered the eighteen views in this edition.
 
-The three standing figures, crowned bust, lion and eagle are six original low-poly proxies built from simple geometric solids. They share mesh data across 258 placements. No museum scans are included.
+The three standing figures, crowned bust, lion and eagle are six original sculptures modeled with parametric surfaces, carved facial features, drapery, feather and hair forms, followed by voxel remeshing and mesh simplification. They share mesh data across 258 placements. No museum scans are included.
 
 ## Glass and carved reliefs
 

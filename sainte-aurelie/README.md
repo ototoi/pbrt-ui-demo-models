@@ -12,13 +12,13 @@ Sainte-Aurélie is a fictional Gothic cathedral inspired by the twin spires of C
 2. Set the current frame to **1–18** to select a still camera. Press **Numpad 0** to toggle the camera view and **F12** to render with Cycles. For a quick test, set the resolution scale to 25% for 1,200 × 800 pixels.
 3. To browse the finished images, open **index.html** locally. Use the arrow keys or swipe to change views. Click to zoom to full size, drag to pan and press Esc to fit.
 
-The Blender file is about 240 MiB. A Git checkout uses [Git LFS](https://git-lfs.com/) for this file. If the file is only a few lines of text, run `git lfs pull` from the repository with Git LFS installed. The standalone release ZIP includes the actual file.
+The Blender file is about 246 MiB. A Git checkout uses [Git LFS](https://git-lfs.com/) for this file. If the file is only a few lines of text, run `git lfs pull` from the repository with Git LFS installed. The standalone release ZIP includes the actual file.
 
 ## Editing
 
-The 9,437 mesh objects share 554 meshes, with 8,102,111 triangles counted once per mesh. The exterior, belfries, cloister and garden are modeled. The nave interior is outside the scope of the scene. The stained glass is shaded for exterior views.
+The 9,437 mesh objects share 554 meshes, with 8,348,993 triangles counted once per mesh. The exterior, belfries, cloister and garden are modeled. The nave interior is outside the scope of the scene. The stained glass is shaded for exterior views.
 
-Search for **Proxy** in the Outliner to find six low-poly sculptures used in 258 places. Edit a shared mesh to update every instance. To change just one, make its mesh single-user first. The eagle on the fountain has a bronze material override. The two eagles on the steps use stone. The carved tympana, door reliefs and gargoyles have their own detailed geometry.
+Search for **Sculpture** in the Outliner to find six detailed original sculptures used in 258 places. Edit a shared mesh to update every instance. To change just one, make its mesh single-user first. The eagle on the fountain has a bronze material override. The two eagles on the steps use stone. The carved tympana, door reliefs and gargoyles have their own detailed geometry.
 
 ## Cameras
 
