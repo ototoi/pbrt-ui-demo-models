@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>聖アウレリア大聖堂 · Sainte-Aurélie</title>
+<style>
+:root{--paper:#faf9f6;--ink:#202b3b;--muted:#59616b;--line:#d9d6cd;--blue:#233f61;--gold:#96682c;--serif:"Iowan Old Style","Times New Roman","Noto Serif CJK JP","Yu Mincho",serif}
+*{box-sizing:border-box}
+body{margin:0;height:100vh;height:100dvh;display:grid;grid-template-columns:clamp(245px,20vw,310px) minmax(0,1fr);background:var(--paper);color:var(--ink);font:14px/1.45 system-ui,"Noto Sans CJK JP",sans-serif}
+a,button{color:inherit;text-decoration:none}
+a,button,select{-webkit-tap-highlight-color:transparent}
+button,select{font:inherit;border:0;background:none;padding:0;cursor:pointer}
+:focus-visible{outline:3px solid #bf8038;outline-offset:-3px}
+aside{min-height:0;display:flex;flex-direction:column;border-right:1px solid var(--line)}
+header{display:flex;align-items:center;gap:13px;margin:0 21px;padding:24px 0;border-bottom:1px solid var(--line)}
+header svg{color:var(--gold);width:45px;flex-shrink:0}
+h1,h2,p{margin:0}
+h1{font:normal clamp(21px,1.66vw,27px)/1.16 var(--serif)}
+header small{font:12px var(--serif);letter-spacing:.18em}
+nav{flex:1;overflow-y:auto;margin:10px 0;padding:0 12px;scrollbar-width:thin}
+nav a{display:flex;align-items:baseline;gap:13px;padding:clamp(6px,1.02vh,14px) 11px;font-size:clamp(13px,1.01vw,15px);border-radius:3px}
+nav span,.counter{font:16px var(--serif);font-variant-numeric:tabular-nums;letter-spacing:.03em;color:var(--gold)}
+nav a:hover{background:#eeeae0}
+nav a[aria-current]{background:var(--blue);color:white}
+nav a[aria-current] span{color:#ecd2a1}
+.files{margin:0 21px;display:flex;flex-wrap:wrap;gap:12px 20px;justify-content:space-between;padding:18px 0;border-top:1px solid var(--line);font-size:12px}
+.files a,.original{color:var(--blue);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;text-decoration-color:#b9b1a1}
+.files a:hover,.original:hover{text-decoration-color:currentColor}
+main{min-width:0;min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto}
+.mobile{display:none}
+.stage{display:grid;place-items:center;min-height:0;min-width:0;overflow:hidden;position:relative;padding:clamp(12px,1.8vw,30px);background:#eae8e2;grid-template:100% / 100%;touch-action:pan-y;user-select:none}
+#shot{display:block;max-width:100%;max-height:100%;height:auto;width:auto;cursor:zoom-in;box-shadow:0 2px 12px #2126281e;user-select:none}
+.stage.large{display:block;overflow:auto;padding:0;scrollbar-width:thin;touch-action:auto}
+.large #shot{max-width:none;max-height:none;cursor:zoom-out;margin:auto;box-shadow:none}
+.stage.dragging #shot{cursor:grabbing}
+.stage.loading #shot{visibility:hidden}
+#notice{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:14px;color:var(--muted)}
+footer{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px clamp(16px,2vw,30px);border-top:1px solid var(--line)}
+.label{display:flex;align-items:center;gap:21px}
+.counter{font-size:19px;color:var(--gold);white-space:nowrap}
+h2{font:600 clamp(16px,1.42vw,23px)/1.46 var(--serif);letter-spacing:.04em}
+p{margin-top:4px;font-size:13px;color:var(--muted);line-height:1.7;text-wrap:pretty}
+.controls{display:flex;flex-shrink:0;align-items:center;gap:9px}
+.controls button{width:40px;height:40px;display:grid;place-items:center;border:1px solid #babbba;border-radius:50%;color:var(--blue)}
+.controls button:hover,.controls button[aria-pressed=true]{color:white;background:var(--blue);border-color:var(--blue)}
+.controls svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.6}
+#language{border:0;border-radius:3px;width:auto;padding-inline:5px;font-size:13px}
+.credits{display:flex;gap:9px;color:var(--muted);margin:0 21px 15px;font-size:12px}
+.credits a{text-decoration:underline;text-underline-offset:3px}
+html[lang=en] h2{letter-spacing:0}
+.controls{max-width:100%}
+.original{font-size:13px;margin-right:10px}
+#zoom[aria-pressed=true] .plus{display:none}
+@media (max-height:810px) and (min-width:901px){header{padding:13px 0}nav a{padding:5px 10px}.files{padding:13px 0}footer{padding-block:12px}nav{margin-block:7px}}
+@media (min-width:901px){
+ nav{display:grid;grid-template-rows:repeat(18,minmax(30px,1fr));min-height:0}
+ nav a{padding-block:0;align-items:center}
+}
+@media (max-width:900px){
+ body{display:flex;flex-direction:column}
+ aside{display:none}
+ main{flex:1}
+ .mobile{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:13px 16px;border-bottom:1px solid var(--line)}
+ .mobile a{font:21px var(--serif);white-space:nowrap}
+ select{max-width:55%;color:var(--blue);border-bottom:1px solid var(--line);padding:7px 0;font-size:14px;text-overflow:ellipsis}
+ .stage{padding:8px}
+ footer{flex-wrap:wrap;gap:12px;padding:14px 17px 20px}
+ .label{gap:12px;align-items:baseline}.counter{font-size:16px}.controls{margin-left:auto}
+ h2{font-size:18px}
+}
+@media (max-width:900px) and (orientation:landscape){
+ .mobile{display:none}footer{padding:7px 16px;flex-wrap:nowrap}p{display:none}.stage{padding:4px}
+}
+@media (max-width:900px) and (orientation:portrait) and (min-height:650px){
+ body:not(:has(.large)) aside{order:3;display:flex;min-height:0;flex:1;border-top:1px solid var(--line);border-right:0}
+ aside header{display:none}
+ nav{display:grid;grid-template-columns:1fr 1fr;gap:3px;align-content:start;margin:9px 0;padding:0 9px}
+ nav a{padding:10px 8px;gap:8px;align-items:center;line-height:1.6;font-size:clamp(12px,3.33vw,14px)}
+ .files{margin:0 16px;padding:12px 0}
+ .credits{margin:0 16px 10px}
+ footer{padding:12px 17px}
+ main:not(:has(.large)){flex:none;grid-template-rows:min(55dvh, calc(66.667vw + 5.333px)) auto}
+}
+</style>
+<aside>
+<header>
+<svg viewBox="-51 -51 102 102" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+<defs><g id="petal"><ellipse cx="0" cy="-26" rx="4.35" ry="14"/><circle cx="8" cy="-39.5" r="4.5"/></g>
+<g id="quarter"><use href="#petal"/><use href="#petal" transform="rotate(22.5)"/><use href="#petal" transform="rotate(45)"/><use href="#petal" transform="rotate(67.5)"/></g></defs>
+<circle r="49"/><circle r="45"/><circle r="11"/><circle r="6"/>
+<use href="#quarter"/><use href="#quarter" transform="rotate(90)"/><use href="#quarter" transform="rotate(180)"/><use href="#quarter" transform="rotate(270)"/>
+</svg>
+<div><h1>Sainte-Aurélie</h1><small>聖アウレリア大聖堂</small></div>
+</header>
+<nav aria-label="フレームを選択">
+<a href="Sainte-Aurelie.png" data-note="西の双塔から八角の交差塔、東端の礼拝堂へ。手前の二層の回廊が庭園を囲む。"><span>01</span>大聖堂全景</a>
+<a href="views/plaza.png" data-note="石畳から約1.9メートルの高さで、金色の十字架を頂く双塔を見上げる。"><span>02</span>広場からの眺め</a>
+<a href="views/parvis.png" data-note="獅子が守る大階段。左右の階段は扇状に広がり、両脇の扉へと続く。"><span>03</span>西正面の三つの扉口</a>
+<a href="views/portal.png" data-note="尖頭アーチを幾重にも重ね、奥行きの異なる壁龕に彫像を並べた。"><span>04</span>中央扉口の群像</a>
+<a href="views/doors.png" data-note="翼のある獅子、鷲、鹿、グリフィンが、緑青の浮かぶ両開きの扉を飾る。"><span>05</span>青銅扉と動物紋</a>
+<a href="views/tympanum.png" data-note="中央のティンパヌム。光背を取り巻く天使と、裾で渦を巻く葉飾り。"><span>06</span>中央の浮彫り　祝福</a>
+<a href="views/canticle.png" data-note="左の扉口には、竪琴を手にした天使と音楽を奏でる群像を配した。"><span>07</span>左の浮彫り　讃歌</a>
+<a href="views/founders.png" data-note="右の扉口では、聖堂の模型を両手に抱いた人物を中心に、一場面を彫り出した。"><span>08</span>右の浮彫り　奉献</a>
+<a href="views/rose.png" data-note="Scultaで組んだ16弁の石枠。青いガラスの中に楽器を持つ天使が並ぶ。"><span>09</span>西の薔薇窓</a>
+<a href="views/spires.png" data-note="八面の石の骨組みに小さな四葉形を刻み、稜線に沿って巻葉を並べた。"><span>10</span>透かし彫りの双塔</a>
+<a href="views/wyvern.png" data-note="鐘楼の隅で翼を畳むガーゴイル。口の奥まで水の通り道を彫り込んだ。"><span>11</span>鐘楼の翼竜</a>
+<a href="views/flying.png" data-note="身廊の高窓と外側の控壁を結ぶアーチ。上下二段の曲線が側廊の屋根をまたぐ。"><span>12</span>二段の飛梁と控壁</a>
+<a href="views/spiral.png" data-note="円塔の外を二周する96段の階段。途中の踊り場は庭園へ、最上段は渡り廊下へ続く。"><span>13</span>螺旋階段と渡り廊下</a>
+<a href="views/parterre.png" data-note="回廊の上に設けた四つの花壇を、低い生け垣と糸杉で縁取った。"><span>14</span>空中庭園と八角礼拝堂</a>
+<a href="views/fountain.png" data-note="鷲を載せた上の鉢から、細い水の弧が円形の水盤に落ちる。"><span>15</span>中庭の噴水</a>
+<a href="views/gallery.png" data-note="束ね柱の上で天井のリブが交差する。奥の青銅扉の先は八角の礼拝堂。"><span>16</span>回廊の列柱</a>
+<a href="views/crossing.png" data-note="身廊と翼廊が出会う場所。重ね葺きの石板屋根を越えて八角塔の高窓が立ち上がる。"><span>17</span>交差塔と石板屋根</a>
+<a href="views/chevet.png" data-note="東端では、五つの礼拝堂と繰り返す飛梁が後陣を半円状に囲む。"><span>18</span>東端の放射状礼拝堂</a>
+</nav>
+<div class="files"><a href="Sainte-Aurelie.blend" download>Blender ファイル ↓</a><a href="SOURCES.md">素材の出典</a></div>
+<div class="credits"><a href="LICENSE" download="CC0-1.0.txt">CC0 1.0</a> · <span>図案に画像生成AIを使用</span></div>
+</aside>
+<div class="mobile"><a href="Sainte-Aurelie.blend" download>Sainte-Aurélie</a><select aria-label="フレームを選択"></select></div>
+<main>
+<div class="stage">
+<img id="shot" src="Sainte-Aurelie.png" alt="聖アウレリア大聖堂の全景" draggable="false">
+<span id="notice" role="status"></span>
+</div>
+<footer>
+<div class="label" aria-live="polite"><span class="counter">01 / 18</span><div><h2>大聖堂全景</h2><p></p></div></div>
+<div class="controls">
+<button id="language" type="button" lang="en">English</button>
+<a class="original" href="Sainte-Aurelie.png" target="_blank" rel="noopener">PNG を開く</a>
+<button id="zoom" aria-label="原寸で表示" aria-pressed="false" title="原寸で表示"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.7"/><path d="M15 15l6 6M7 10h6"/><path class="plus" d="M10 7v6"/></svg></button>
+<button id="prev" aria-label="前の構図" title="前の構図（←）"><svg viewBox="0 0 24 24"><path d="M14.5 5L7.5 12l7 7"/></svg></button>
+<button id="next" aria-label="次の構図" title="次の構図（→）"><svg viewBox="0 0 24 24"><path d="M9.5 5l7 7-7 7"/></svg></button>
+</div>
+</footer>
+</main>
+<script>
+const $ = selector => document.querySelector(selector);
+const shots = [...document.querySelectorAll('nav a')];
+const photo = $('#shot'), stage = $('.stage'), zoom = $('#zoom'), menu = $('select');
+const labelOf = item => item.lastChild.textContent;
+const numberOf = item => item.firstChild.textContent;
+const japanese = shots.map(item => [labelOf(item), item.dataset.note]);
+const english = [
+  ['Cathedral overview', 'Twin spires mark the west front. The octagonal tower rises above the crossing, with a raised garden in the foreground.'],
+  ['From the square', 'The camera looks up from just above eye level, across the paving to the gilded crosses.'],
+  ['West portals', 'Two stone lions guard the broad stairs. The outer steps fan out toward the side portals.'],
+  ['Central portal', 'Carved arches recede toward the door, flanked by figures in canopied niches.'],
+  ['Bronze doors', 'The green patina sets off the winged lion, eagle, stag and griffin on the door panels.'],
+  ['The Blessing', 'Angels surround a starry mandorla above a bed of carved foliage.'],
+  ['The Canticle', 'Three angels with a harp and stringed instruments fill the arch above the left door.'],
+  ['The Offering', 'A kneeling group gathers around a miniature church held by the master builder.'],
+  ['West rose window', 'Angels play in the blue glass behind sixteen petals of stone tracery modeled in Sculta.'],
+  ['Openwork spires', 'Quatrefoils pierce the octagonal frames. Small stone leaves trace their edges.'],
+  ['Belfry gargoyle', 'A folded-wing wyvern doubles as a waterspout with a carved throat.'],
+  ['Flying buttresses', 'Two tiers of arches span the aisle roofs between the high windows and outer piers.'],
+  ['Spiral stair', 'Ninety-six steps wind twice around the tower, passing the garden on the way to the bridge.'],
+  ['Raised garden', 'Cypresses and clipped hedges frame four beds above the cloister.'],
+  ['Garden fountain', 'Water arcs from the bowl beneath the bronze eagle into the circular basin.'],
+  ['Cloister', 'Vault ribs cross above clustered shafts. Bronze doors lead to the octagonal chapel.'],
+  ['Crossing tower', 'Tall windows rise above the slate roofs where the nave meets the transept.'],
+  ['Radiating chapels', 'Five chapels and a ring of flying buttresses follow the curve of the apse.']
+];
+let isJapanese = navigator.language.toLowerCase().startsWith('ja');
+const tr = (ja, en) => isJapanese ? ja : en;
+let current = -1, drag = null;
+shots.forEach((item,index) => {
+  menu.add(new Option(numberOf(item)+'　'+labelOf(item),index));
+  item.onclick = event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    show(index);
+  };
+});
+function zoomLabel(enabled) {
+  zoom.title = enabled ? tr('全体を表示','Fit image') : tr('原寸で表示','Actual size');
+  zoom.setAttribute('aria-label',zoom.title);
+}
+function caption() {
+  const selection=shots[current];
+  $('h2').textContent=photo.alt=labelOf(selection);
+  $('p').textContent=selection.dataset.note;
+}
+function localize() {
+  document.documentElement.lang=tr('ja','en');
+  document.title=tr('聖アウレリア大聖堂 · Sainte-Aurélie','Sainte-Aurélie Cathedral');
+  $('header small').textContent=tr('聖アウレリア大聖堂','Gothic Cathedral');
+  $('#language').textContent=tr('English','日本語');
+  $('#language').lang=tr('en','ja');
+  $('.files a').textContent=tr('Blender ファイル ↓','Blender file ↓');
+  $('.files a:last-child').textContent=tr('素材の出典','Sources');
+  $('.credits span').textContent=tr('図案に画像生成AIを使用','AI-assisted artwork');
+  $('.original').textContent=tr('PNG を開く','Open PNG');
+  for (const nav of [menu, $('nav')]) nav.setAttribute('aria-label',tr('フレームを選択','Choose a view'));
+  for (const [id,title] of [['#prev',tr('前の構図','Previous view')],['#next',tr('次の構図','Next view')]]) {
+    $(id).setAttribute('aria-label',title);
+    $(id).title=title+(id==='#prev'?' (←)':' (→)');
+  }
+  zoomLabel(stage.classList.contains('large'));
+  const entries=isJapanese?japanese:english;
+  shots.forEach((el,i)=>{
+    const [label,note]=entries[i];
+    el.lastChild.textContent=label;
+    el.dataset.note=note;
+    menu.options[i].textContent=numberOf(el)+'　'+label;
+  });
+  if (current>=0) {
+    caption();
+    shots[current].scrollIntoView({block:'nearest'});
+  }
+}
+$('#language').onclick=()=>{isJapanese=!isJapanese;localize()};
+localize();
+function magnify(enabled, x=.5, y=.5) {
+  stage.classList.toggle('large',enabled);
+  zoom.setAttribute('aria-pressed',String(enabled));
+  zoomLabel(enabled);
+  stage.scrollTo(enabled ? x*photo.naturalWidth-stage.clientWidth/2 : 0, enabled ? y*photo.naturalHeight-stage.clientHeight/2 : 0);
+}
+function show(index) {
+  current=(index+shots.length)%shots.length;
+  drag=null;
+  magnify(false);
+  const selection=shots[current];
+  shots.forEach((item,n) => {
+    if(n===current) item.setAttribute('aria-current','true');
+    else item.removeAttribute('aria-current');
+  });
+  menu.selectedIndex=current;
+  selection.scrollIntoView({block:'nearest'});
+  $('.counter').textContent=numberOf(selection)+' / '+shots.length;
+  caption();
+  const loaded=() => {
+    stage.classList.remove('loading');
+    $('#notice').textContent=photo.naturalWidth?'':tr('画像を読み込めませんでした','Unable to load the image');
+  };
+  stage.classList.add('loading');
+  $('#notice').textContent=tr('読み込み中…','Loading…');
+  photo.onload=photo.onerror=loaded;
+  photo.src=$('.original').href=selection.href;
+  if (photo.complete) loaded();
+  location.hash=numberOf(selection);
+}
+function fromHash() {
+  const id=Number(location.hash.slice(1));
+  const choice=Number.isInteger(id) && id>=1 && id<=shots.length?id-1:0;
+  if (current!==choice) show(choice);
+}
+window.addEventListener('hashchange',fromHash);
+menu.onchange=()=>show(menu.selectedIndex);
+$('#prev').onclick=()=>show(current-1);
+$('#next').onclick=()=>show(current+1);
+zoom.onclick=()=>magnify(!stage.classList.contains('large'));
+window.addEventListener('keydown',event=>{
+  if(event.target===menu || event.altKey || event.metaKey || event.ctrlKey) return;
+  if(event.key==='ArrowLeft') show(current-1);
+  if(event.key==='ArrowRight') show(current+1);
+  if(event.key==='Escape') magnify(false);
+  if(event.key==='Home') show(0);
+  if(event.key==='End') show(shots.length-1);
+});
+photo.addEventListener('pointerdown',event=>{
+  if(event.button!==0) return;
+  drag={x:event.clientX,y:event.clientY,sx:stage.scrollLeft,sy:stage.scrollTop};
+  photo.setPointerCapture(event.pointerId);
+});
+photo.addEventListener('pointermove',event=>{
+  if(!drag || !stage.classList.contains('large') || event.pointerType==='touch') return;
+  stage.classList.add('dragging');
+  stage.scrollTo(drag.sx+drag.x-event.clientX,drag.sy+drag.y-event.clientY);
+});
+photo.addEventListener('pointerup',event=>{
+  if(!drag) return;
+  const dx=event.clientX-drag.x,dy=event.clientY-drag.y;
+  const box=photo.getBoundingClientRect();
+  const large=stage.classList.contains('large');
+  if(Math.hypot(dx,dy)<6) magnify(!large,(event.clientX-box.left)/box.width,(event.clientY-box.top)/box.height);
+  else if(!large && Math.abs(dx)>48 && Math.abs(dx)>Math.abs(dy)*1.4) show(current+(dx<0?1:-1));
+  drag=null;
+  stage.classList.remove('dragging');
+});
+photo.addEventListener('pointercancel',()=>{drag=null;stage.classList.remove('dragging')});
+fromHash();
+</script>
+</html>
